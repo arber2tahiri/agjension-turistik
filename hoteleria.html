@@ -408,15 +408,32 @@
       countryFilter.appendChild(option);
     });
 
+    function normalizeText(value) {
+      return (value || "")
+        .toLocaleLowerCase("sq")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+    }
+
     function filterHotels() {
-      const term = searchInput.value.trim().toLocaleLowerCase("sq");
+      const term = normalizeText(searchInput.value);
       const continent = continentFilter.value;
       const country = countryFilter.value;
       let visible = 0;
 
       cards.forEach(card => {
-        const searchable = `${card.dataset.city} ${card.dataset.country} ${card.querySelector(".hotel-name").textContent}`.toLocaleLowerCase("sq");
-        const matches = searchable.includes(term)
+        const city = normalizeText(card.dataset.city);
+        const countryName = normalizeText(card.dataset.country);
+        const hotelName = normalizeText(card.querySelector(".hotel-name").textContent);
+        // Kur përdoruesi shkruan 1-2 shkronja, filtro sipas fillimit të qytetit (p.sh. "v" -> Venecia).
+        // Për kërkime më të gjata, lejo edhe përputhje brenda emrit të qytetit/hotelit/shtetit.
+        const matchesTerm = !term
+          || (term.length <= 2
+            ? city.startsWith(term)
+            : (city.includes(term) || hotelName.includes(term) || countryName.includes(term)));
+
+        const matches = matchesTerm
           && (continent === "all" || card.dataset.continent === continent)
           && (country === "all" || card.dataset.country === country);
         card.hidden = !matches;
