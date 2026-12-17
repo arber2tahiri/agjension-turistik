@@ -314,3 +314,75 @@ body {
     gap: 6px;
   }
 }
+
+
+/* Auth tabs / session */
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 20px;
+  background: #f3f7fa;
+  padding: 4px;
+  border-radius: 10px;
+}
+
+.auth-tab {
+  border: 0;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: #5b6b7c;
+  cursor: pointer;
+}
+
+.auth-tab.active {
+  background: #ffffff;
+  color: #0b76a8;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+}
+
+.form-message.success {
+  color: #1a7a43;
+}
+
+.session-box {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid #d9e8f2;
+  background: #f6fbff;
+  border-radius: 10px;
+}
+
+.session-title {
+  font-weight: 700;
+  color: #0f2940;
+  margin-bottom: 4px;
+}
+
+.session-text {
+  color: #4b5563;
+  font-size: 14px;
+  margin-bottom: 12px;
+  word-break: break-word;
+}
+
+.secondary-button {
+  border: 1px solid #cfdbe5;
+  background: #fff;
+  color: #1f2937;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondary-button:hover {
+  border-color: #0b76a8;
+  color: #0b76a8;
+}

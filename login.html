@@ -31,113 +31,267 @@
   <main class="login-container">
     <div class="login-card">
       <div class="brand-mark">WORLD Travel</div>
-      <h1>Mirë se u kthyet</h1>
-      <p class="welcome-text">Hyni në llogarinë tuaj për të menaxhuar kërkesat dhe rezervimet.</p>
+      <h1 id="cardTitle">Mirë se u kthyet</h1>
+      <p class="welcome-text" id="cardSubtitle">Hyni në llogarinë tuaj për të menaxhuar kërkesat dhe rezervimet.</p>
 
-      <form id="loginForm" novalidate>
-        <div class="input-group">
-          <label for="email">Email</label>
-          <div class="input-box">
-            <span class="input-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
-            <input type="email" id="email" name="email" placeholder="email@example.com" autocomplete="email" required>
+      <div class="auth-tabs" role="tablist" aria-label="Zgjidh veprimin">
+        <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="loginPanel">Hyr</button>
+        <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="registerPanel">Regjistrohu</button>
+      </div>
+
+      <div id="loginPanel" role="tabpanel" aria-labelledby="tabLogin">
+        <form id="loginForm" novalidate>
+          <div class="input-group">
+            <label for="loginEmail">Email</label>
+            <div class="input-box">
+              <span class="input-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+              <input type="email" id="loginEmail" name="email" placeholder="email@example.com" autocomplete="email" required>
+            </div>
           </div>
-        </div>
 
-        <div class="input-group">
-          <div class="password-label">
-            <label for="password">Fjalëkalimi</label>
-            <a href="#" id="forgotLink">Keni harruar fjalëkalimin?</a>
+          <div class="input-group">
+            <div class="password-label">
+              <label for="loginPassword">Fjalëkalimi</label>
+              <a href="#" id="forgotLink">Keni harruar fjalëkalimin?</a>
+            </div>
+            <div class="input-box">
+              <span class="input-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+              <input type="password" id="loginPassword" name="password" placeholder="Shkruani fjalëkalimin" autocomplete="current-password" required>
+              <button type="button" class="toggle-password" data-target="loginPassword" aria-label="Shfaq fjalëkalimin" aria-pressed="false">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
-          <div class="input-box">
-            <span class="input-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
-            <input type="password" id="password" name="password" placeholder="Shkruani fjalëkalimin" autocomplete="current-password" required>
-            <button type="button" class="toggle-password" id="togglePassword" aria-label="Shfaq fjalëkalimin" aria-pressed="false">
-              <i class="fa-regular fa-eye" aria-hidden="true"></i>
-            </button>
+
+          <button type="submit" class="login-button" id="loginBtn">
+            <span>Hyr</span>
+            <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+
+      <div id="registerPanel" role="tabpanel" aria-labelledby="tabRegister" hidden>
+        <form id="registerForm" novalidate>
+          <div class="input-group">
+            <label for="registerName">Emri i plotë</label>
+            <div class="input-box">
+              <span class="input-icon"><i class="fa-regular fa-user" aria-hidden="true"></i></span>
+              <input type="text" id="registerName" name="full_name" placeholder="Emri dhe mbiemri" autocomplete="name" required>
+            </div>
           </div>
-        </div>
 
-        <div class="remember-section">
-          <label class="remember">
-            <input type="checkbox" id="remember" name="remember">
-            <span>Më mbaj mend</span>
-          </label>
-        </div>
+          <div class="input-group">
+            <label for="registerEmail">Email</label>
+            <div class="input-box">
+              <span class="input-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+              <input type="email" id="registerEmail" name="email" placeholder="email@example.com" autocomplete="email" required>
+            </div>
+          </div>
 
-        <button type="submit" class="login-button" id="loginBtn">
-          <span>Hyr</span>
-          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-        </button>
+          <div class="input-group">
+            <label for="registerPassword">Fjalëkalimi</label>
+            <div class="input-box">
+              <span class="input-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+              <input type="password" id="registerPassword" name="password" placeholder="Minimumi 8 karaktere" autocomplete="new-password" required>
+              <button type="button" class="toggle-password" data-target="registerPassword" aria-label="Shfaq fjalëkalimin" aria-pressed="false">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
 
-        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
-      </form>
+          <div class="input-group">
+            <label for="registerConfirm">Konfirmo fjalëkalimin</label>
+            <div class="input-box">
+              <span class="input-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+              <input type="password" id="registerConfirm" name="confirm" placeholder="Përsërit fjalëkalimin" autocomplete="new-password" required>
+              <button type="button" class="toggle-password" data-target="registerConfirm" aria-label="Shfaq fjalëkalimin" aria-pressed="false">
+                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
 
-      <p class="signup-note">Nuk keni llogari? <a href="index.html#contact">Kontaktoni ekipin tonë</a></p>
+          <button type="submit" class="login-button" id="registerBtn">
+            <span>Krijo llogari</span>
+            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+          </button>
+        </form>
+      </div>
+
+      <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+
+      <div id="sessionBox" class="session-box" hidden>
+        <p class="session-title">Jeni i kyçur</p>
+        <p class="session-text">I kyçur si <strong id="sessionEmail"></strong></p>
+        <button type="button" class="secondary-button" id="logoutBtn">Dil</button>
+      </div>
+
+      <p class="signup-note" id="contactNote">Keni nevojë për ndihmë? <a href="index.html#contact">Kontaktoni ekipin tonë</a></p>
 
       <div class="footer">&copy; 2026 WORLD Travel. Të gjitha të drejtat e rezervuara.</div>
     </div>
   </main>
 
   <script>
-    const form = document.getElementById('loginForm');
-    const email = document.getElementById('email');
-    const password = document.getElementById('password');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const loginPanel = document.getElementById('loginPanel');
+    const registerPanel = document.getElementById('registerPanel');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
     const message = document.getElementById('formMessage');
-    const toggle = document.getElementById('togglePassword');
-    const forgotLink = document.getElementById('forgotLink');
+    const sessionBox = document.getElementById('sessionBox');
+    const sessionEmail = document.getElementById('sessionEmail');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const cardTitle = document.getElementById('cardTitle');
+    const cardSubtitle = document.getElementById('cardSubtitle');
 
     function showMessage(text, type) {
       message.textContent = text;
       message.className = 'form-message ' + (type || '');
     }
 
-    toggle.addEventListener('click', () => {
-      const isHidden = password.type === 'password';
-      password.type = isHidden ? 'text' : 'password';
-      toggle.setAttribute('aria-pressed', String(isHidden));
-      toggle.setAttribute('aria-label', isHidden ? 'Fshih fjalëkalimin' : 'Shfaq fjalëkalimin');
-      toggle.innerHTML = isHidden
-        ? '<i class="fa-regular fa-eye-slash" aria-hidden="true"></i>'
-        : '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
+    function setLoading(btn, loading, loadingText, defaultHtml) {
+      btn.disabled = loading;
+      btn.innerHTML = loading ? '<span>' + loadingText + '</span>' : defaultHtml;
+    }
+
+    function switchTab(tab) {
+      const isLogin = tab === 'login';
+      tabLogin.classList.toggle('active', isLogin);
+      tabRegister.classList.toggle('active', !isLogin);
+      tabLogin.setAttribute('aria-selected', String(isLogin));
+      tabRegister.setAttribute('aria-selected', String(!isLogin));
+      loginPanel.hidden = !isLogin;
+      registerPanel.hidden = isLogin;
+      cardTitle.textContent = isLogin ? 'Mirë se u kthyet' : 'Krijo llogari';
+      cardSubtitle.textContent = isLogin
+        ? 'Hyni në llogarinë tuaj për të menaxhuar kërkesat dhe rezervimet.'
+        : 'Regjistrohuni për të aksesuar llogarinë tuaj te WORLD Travel.';
+      showMessage('', '');
+    }
+
+    tabLogin.addEventListener('click', () => switchTab('login'));
+    tabRegister.addEventListener('click', () => switchTab('register'));
+
+    document.querySelectorAll('.toggle-password').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const input = document.getElementById(btn.dataset.target);
+        const isHidden = input.type === 'password';
+        input.type = isHidden ? 'text' : 'password';
+        btn.setAttribute('aria-pressed', String(isHidden));
+        btn.setAttribute('aria-label', isHidden ? 'Fshih fjalëkalimin' : 'Shfaq fjalëkalimin');
+        btn.innerHTML = isHidden
+          ? '<i class="fa-regular fa-eye-slash" aria-hidden="true"></i>'
+          : '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
+      });
     });
 
-    forgotLink.addEventListener('click', (e) => {
+    document.getElementById('forgotLink').addEventListener('click', (e) => {
       e.preventDefault();
       showMessage('Për rikthimin e fjalëkalimit, ju lutemi kontaktoni ekipin e WORLD Travel.', 'info');
     });
 
-    form.addEventListener('submit', (e) => {
+    function showSession(user) {
+      sessionEmail.textContent = user.email;
+      sessionBox.hidden = false;
+      tabLogin.hidden = true;
+      tabRegister.hidden = true;
+      loginPanel.hidden = true;
+      registerPanel.hidden = true;
+      cardTitle.textContent = 'Llogaria juaj';
+      cardSubtitle.textContent = 'Jeni kyçur me sukses.';
+    }
+
+    function clearSessionUI() {
+      sessionBox.hidden = true;
+      tabLogin.hidden = false;
+      tabRegister.hidden = false;
+      switchTab('login');
+    }
+
+    async function api(path, options) {
+      const res = await fetch(path, {
+        headers: { 'Content-Type': 'application/json', ...(options && options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Ndodhi një gabim.');
+      return data;
+    }
+
+    async function refreshSession() {
+      try {
+        const data = await api('/api/auth/me', { method: 'GET', headers: {} });
+        if (data.authenticated && data.user) {
+          showSession(data.user);
+        }
+      } catch (_) {
+        // leave forms visible
+      }
+    }
+
+    loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
       showMessage('', '');
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      if (!email || !password) return showMessage('Ju lutemi plotësoni email-in dhe fjalëkalimin.', 'error');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showMessage('Ju lutemi shkruani një email të vlefshëm.', 'error');
 
-      const emailValue = email.value.trim();
-      const passwordValue = password.value.trim();
-
-      if (!emailValue || !passwordValue) {
-        showMessage('Ju lutemi plotësoni email-in dhe fjalëkalimin.', 'error');
-        return;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-        showMessage('Ju lutemi shkruani një email të vlefshëm.', 'error');
-        email.focus();
-        return;
-      }
-      if (passwordValue.length < 6) {
-        showMessage('Fjalëkalimi duhet të ketë të paktën 6 karaktere.', 'error');
-        password.focus();
-        return;
-      }
-
-      // Demo/front-end only: real authentication requires a backend.
       const btn = document.getElementById('loginBtn');
-      btn.disabled = true;
-      btn.innerHTML = '<span>Duke u verifikuar...</span>';
-      setTimeout(() => {
-        showMessage('Hyrja nuk është aktive ende. Llogaritë menaxhohen nga ekipi i WORLD Travel.', 'info');
-        btn.disabled = false;
-        btn.innerHTML = '<span>Hyr</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
-      }, 500);
+      const defaultHtml = '<span>Hyr</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+      setLoading(btn, true, 'Duke u kyçur...', defaultHtml);
+      try {
+        const data = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+        showMessage('Hyrja u krye me sukses.', 'success');
+        showSession(data.user);
+        loginForm.reset();
+      } catch (err) {
+        showMessage(err.message, 'error');
+      } finally {
+        setLoading(btn, false, '', defaultHtml);
+      }
     });
+
+    registerForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showMessage('', '');
+      const full_name = document.getElementById('registerName').value.trim();
+      const email = document.getElementById('registerEmail').value.trim();
+      const password = document.getElementById('registerPassword').value;
+      const confirm = document.getElementById('registerConfirm').value;
+
+      if (!full_name || !email || !password || !confirm) return showMessage('Ju lutemi plotësoni të gjitha fushat.', 'error');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showMessage('Ju lutemi shkruani një email të vlefshëm.', 'error');
+      if (password.length < 8) return showMessage('Fjalëkalimi duhet të ketë të paktën 8 karaktere.', 'error');
+      if (password !== confirm) return showMessage('Fjalëkalimet nuk përputhen.', 'error');
+
+      const btn = document.getElementById('registerBtn');
+      const defaultHtml = '<span>Krijo llogari</span><i class="fa-solid fa-user-plus" aria-hidden="true"></i>';
+      setLoading(btn, true, 'Duke u regjistruar...', defaultHtml);
+      try {
+        const data = await api('/api/auth/register', { method: 'POST', body: JSON.stringify({ full_name, email, password }) });
+        showMessage('Llogaria u krijua me sukses.', 'success');
+        showSession(data.user);
+        registerForm.reset();
+      } catch (err) {
+        showMessage(err.message, 'error');
+      } finally {
+        setLoading(btn, false, '', defaultHtml);
+      }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      logoutBtn.disabled = true;
+      try {
+        await api('/api/auth/logout', { method: 'POST' });
+      } catch (_) {}
+      logoutBtn.disabled = false;
+      showMessage('Jeni çkyçur.', 'info');
+      clearSessionUI();
+    });
+
+    refreshSession();
   </script>
 </body>
 </html>
