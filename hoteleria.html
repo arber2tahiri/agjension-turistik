@@ -456,10 +456,13 @@
       document.body.classList.remove("modal-open");
     }
 
-    document.querySelectorAll(".reserve-btn").forEach(button => {
+        document.querySelectorAll(".reserve-btn").forEach(button => {
       button.addEventListener("click", () => {
-        hotelInput.value = `${button.dataset.hotel} — ${button.dataset.city}`;
+        bookingForm.dataset.hotel = button.dataset.hotel || "";
+        bookingForm.dataset.city = button.dataset.city || "";
+        hotelInput.value = (button.dataset.hotel || "") + " – " + (button.dataset.city || "");
         formMessage.textContent = "";
+        formMessage.classList.remove("error");
         modal.classList.add("show");
         modal.setAttribute("aria-hidden", "false");
         document.body.classList.add("modal-open");
@@ -472,18 +475,55 @@
       if (event.key === "Escape" && modal.classList.contains("show")) closeModal();
     });
 
-    bookingForm.addEventListener("submit", event => {
+        bookingForm.addEventListener("submit", async event => {
       event.preventDefault();
-      const arrival = new Date(document.getElementById("arrival").value);
-      const departure = new Date(document.getElementById("departure").value);
+      formMessage.textContent = "";
+      formMessage.classList.remove("error");
+
+      const arrivalValue = document.getElementById("arrival").value;
+      const departureValue = document.getElementById("departure").value;
+      const arrival = new Date(arrivalValue);
+      const departure = new Date(departureValue);
       if (departure <= arrival) {
         formMessage.textContent = "Data e daljes duhet të jetë pas datës së hyrjes.";
         formMessage.classList.add("error");
         return;
       }
-      formMessage.classList.remove("error");
-      formMessage.textContent = "Formulari u plotësua. Për dërgimin real të kërkesës duhet lidhur me email ose backend.";
-    });
-  </script>
+
+      const submitBtn = bookingForm.querySelector(".submit-booking");
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Duke dërguar...";
+
+      try {
+        const res = await fetch("/api/booking", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            hotel: bookingForm.dataset.hotel || "",
+            city: bookingForm.dataset.city || "",
+            name: document.getElementById("fullName").value.trim(),
+            email: document.getElementById("email").value.trim(),
+            arrival: arrivalValue,
+            departure: departureValue,
+            guests: document.getElementById("guests").value
+          })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || "Ndodhi një gabim. Ju lutemi provoni përsëri.");
+        }
+
+        formMessage.textContent = "Kërkesa u dërgua me sukses! Do t'ju kontaktojmë së shpejti.";
+        bookingForm.reset();
+        hotelInput.value = bookingForm.dataset.hotel + " – " + bookingForm.dataset.city;
+      } catch (err) {
+        formMessage.textContent = err.message || "Ndodhi një gabim. Ju lutemi provoni përsëri.";
+        formMessage.classList.add("error");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Dërgo kërkesën";
+      }
+    });  </script>
 </body>
 </html>

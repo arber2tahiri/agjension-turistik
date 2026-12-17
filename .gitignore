@@ -1,8 +1,13 @@
-# Large media (too big for GitHub; host externally for web use)
+﻿# Large media (too big for GitHub; host externally for web use)
 video1.mp4
+
+# Dependencies
+node_modules/
 
 # OS / editor junk
 .DS_Store
 Thumbs.db
 *.log
 .vscode/
+.env
+.env.local
