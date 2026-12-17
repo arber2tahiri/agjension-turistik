@@ -402,3 +402,18 @@ body {
   border-color: #0b76a8;
   color: #0b76a8;
 }
+
+/* Profile */
+.profile-box { margin-top: 4px; }
+.profile-top { display:flex; align-items:center; gap:14px; margin-bottom: 18px; }
+.profile-top-text { min-width:0; }
+.profile-name { font-size: 20px; font-weight: 700; color: #0f2940; line-height: 1.2; margin-bottom: 4px; }
+.profile-email { font-size: 14px; color: #6b7280; word-break: break-word; }
+.profile-divider { height:1px; background:#e8eef3; margin: 18px 0; }
+.section-title { font-size: 14px; font-weight: 700; color:#243b53; margin-bottom: 14px; }
+.section-title-muted { font-weight: 500; color:#7b8794; }
+.profile-actions { display:grid; gap:10px; margin-top: 6px; }
+.secondary-link { text-decoration:none; display:inline-flex; align-items:center; justify-content:center; gap:10px; }
+.danger-button { color:#b42318; border-color:#f1d2d0; background:#fff; }
+.danger-button:hover { color:#912018; border-color:#e7b9b6; }
+#profileMessage { margin-top: 4px; margin-bottom: 10px; min-height: 1.2em; }
