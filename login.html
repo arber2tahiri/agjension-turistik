@@ -34,7 +34,7 @@
       <h1 id="cardTitle">Mirë se u kthyet</h1>
       <p class="welcome-text" id="cardSubtitle">Hyni në llogarinë tuaj për të menaxhuar kërkesat dhe rezervimet.</p>
 
-      <div class="auth-tabs" role="tablist" aria-label="Zgjidh veprimin">
+      <div class="auth-tabs" id="authTabs" role="tablist" aria-label="Zgjidh veprimin">
         <button type="button" class="auth-tab active" id="tabLogin" role="tab" aria-selected="true" aria-controls="loginPanel">Hyr</button>
         <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="registerPanel">Regjistrohu</button>
       </div>
@@ -120,9 +120,13 @@
       <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
 
       <div id="sessionBox" class="session-box" hidden>
-        <p class="session-title">Jeni i kyçur</p>
+        <div class="profile-avatar" aria-hidden="true"><i class="fa-regular fa-user"></i></div>
+        <p class="session-title" id="sessionName">Llogaria juaj</p>
         <p class="session-text">I kyçur si <strong id="sessionEmail"></strong></p>
-        <button type="button" class="secondary-button" id="logoutBtn">Dil</button>
+        <div class="session-actions">
+          <a href="index.html" class="login-button session-home-btn"><span>Vazhdo në faqen kryesore</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <button type="button" class="secondary-button" id="logoutBtn">Dil</button>
+        </div>
       </div>
 
       <p class="signup-note" id="contactNote">Keni nevojë për ndihmë? <a href="index.html#contact">Kontaktoni ekipin tonë</a></p>
@@ -134,6 +138,7 @@
   <script>
     const tabLogin = document.getElementById('tabLogin');
     const tabRegister = document.getElementById('tabRegister');
+    const authTabs = document.getElementById('authTabs');
     const loginPanel = document.getElementById('loginPanel');
     const registerPanel = document.getElementById('registerPanel');
     const loginForm = document.getElementById('loginForm');
@@ -141,9 +146,11 @@
     const message = document.getElementById('formMessage');
     const sessionBox = document.getElementById('sessionBox');
     const sessionEmail = document.getElementById('sessionEmail');
+    const sessionName = document.getElementById('sessionName');
     const logoutBtn = document.getElementById('logoutBtn');
     const cardTitle = document.getElementById('cardTitle');
     const cardSubtitle = document.getElementById('cardSubtitle');
+    const contactNote = document.getElementById('contactNote');
 
     function showMessage(text, type) {
       message.textContent = text;
@@ -192,20 +199,21 @@
     });
 
     function showSession(user) {
-      sessionEmail.textContent = user.email;
+      sessionEmail.textContent = user.email || '';
+      sessionName.textContent = user.full_name ? ('Mirë se erdhe, ' + user.full_name.split(' ')[0] + '!') : 'Llogaria juaj';
       sessionBox.hidden = false;
-      tabLogin.hidden = true;
-      tabRegister.hidden = true;
+      authTabs.hidden = true;
       loginPanel.hidden = true;
       registerPanel.hidden = true;
-      cardTitle.textContent = 'Llogaria juaj';
-      cardSubtitle.textContent = 'Jeni kyçur me sukses.';
+      contactNote.hidden = true;
+      cardTitle.textContent = 'Profili juaj';
+      cardSubtitle.textContent = 'Llogaria juaj është aktive. Mund të vazhdoni në faqen kryesore.';
     }
 
     function clearSessionUI() {
       sessionBox.hidden = true;
-      tabLogin.hidden = false;
-      tabRegister.hidden = false;
+      authTabs.hidden = false;
+      contactNote.hidden = false;
       switchTab('login');
     }
 
@@ -243,12 +251,11 @@
       setLoading(btn, true, 'Duke u kyçur...', defaultHtml);
       try {
         const data = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
-        showMessage('Hyrja u krye me sukses.', 'success');
-        showSession(data.user);
+        showMessage('Hyrja u krye me sukses. Po ju ridrejtojmë...', 'success');
         loginForm.reset();
+        setTimeout(() => { window.location.href = 'index.html'; }, 900);
       } catch (err) {
         showMessage(err.message, 'error');
-      } finally {
         setLoading(btn, false, '', defaultHtml);
       }
     });
@@ -271,12 +278,11 @@
       setLoading(btn, true, 'Duke u regjistruar...', defaultHtml);
       try {
         const data = await api('/api/auth/register', { method: 'POST', body: JSON.stringify({ full_name, email, password }) });
-        showMessage('Llogaria u krijua me sukses.', 'success');
-        showSession(data.user);
+        showMessage('Llogaria u krijua me sukses. Po ju ridrejtojmë...', 'success');
         registerForm.reset();
+        setTimeout(() => { window.location.href = 'index.html'; }, 900);
       } catch (err) {
         showMessage(err.message, 'error');
-      } finally {
         setLoading(btn, false, '', defaultHtml);
       }
     });

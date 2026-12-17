@@ -350,12 +350,28 @@ body {
 }
 
 .session-box {
-  margin-top: 16px;
-  padding: 16px;
+  margin-top: 8px;
+  padding: 28px 22px;
   border: 1px solid #d9e8f2;
-  background: #f6fbff;
-  border-radius: 10px;
+  background: linear-gradient(180deg, #f8fcff 0%, #f3f9fd 100%);
+  border-radius: 14px;
+  text-align: center;
 }
+
+.profile-avatar {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  background: #e7f3f9;
+  color: #0b76a8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  border: 2px solid #d3e8f3;
+}
+
 
 .session-title {
   font-weight: 700;
