@@ -1,101 +1,143 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sq">
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign in || Sign up WORLD Travel</title>
-     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="login.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hyrje | WORLD Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="login.css">
 </head>
-<header class="login-header">
-    <nav>
-        <ul>
-            <li><a href="index.html">Turizëm</a></li>
-            <li><a href="hoteleria.html">Hoteleri</a></li>
-            <li><a href="Historiku.html">Historiku</a></li>
-            <li><a href="login.html" class="active">Login</a></li>
-            <li>
-                <a href="index.html#contact" class="contact-btn">
-                    Na kontakto
-                </a>
-            </li>
-        </ul>
-    </nav>
-</header>
 <body>
+  <header class="login-header">
+    <nav>
+      <ul>
+        <li><a href="index.html">Turizëm</a></li>
+        <li><a href="hoteleria.html">Hoteleri</a></li>
+        <li><a href="Historiku.html">Historiku</a></li>
+        <li><a href="login.html" class="active">Hyrje</a></li>
+        <li><a href="index.html#contact" class="contact-btn">Na kontakto</a></li>
+      </ul>
+    </nav>
+  </header>
 
-       <div class="background">
-        <div class="glow glow-one"></div>
-        <div class="glow glow-two"></div>
-    </div>
+  <div class="background" aria-hidden="true">
+    <div class="glow glow-one"></div>
+    <div class="glow glow-two"></div>
+  </div>
 
-    <main class="login-container">
+  <main class="login-container">
+    <div class="login-card">
+      <div class="brand-mark">WORLD Travel</div>
+      <h1>Mirë se u kthyet</h1>
+      <p class="welcome-text">Hyni në llogarinë tuaj për të menaxhuar kërkesat dhe rezervimet.</p>
 
-        <div class="login-card">
-
-            <div class="welcome-text">
-                <p>Enter your details to access your account.</p>
-            </div>
-
-            <form action="#" method="POST">
-
-                <div class="input-group">
-                    <label for="email">Email Address</label>
-
-                    <div class="input-box">
-                        <span class="input-icon">✉</span>
-
-                        <input
-                            type="email"
-                            id="email"
-                            name="email"
-                            placeholder="Enter your email"
-                            required
-                        >
-                    </div>
-                </div>
-
-                <div class="input-group">
-                    <div class="password-label">
-                        <label for="password">Password</label>
-                        <a href="#">Forgot Password?</a>
-                    </div>
-
-                    <div class="input-box">
-                        <span class="input-icon">🔒</span>
-
-                        <input
-                            type="password"
-                            id="password"
-                            name="password"
-                            placeholder="Enter your password"
-                            required
-                        >
-                    </div>
-                </div>
-
-                <div class="remember-section">
-                    <label class="remember">
-                        <input type="checkbox" name="remember">
-                        <span>Remember me</span>
-                    </label>
-                </div>
-
-                <button type="submit" class="login-button">
-                    Sign In
-                    <span>→</span>
-                </button>
-
-            </form>
-
-            <div class="footer">
-                © 2026 NovaSpace. All rights reserved.
-            </div>
-
+      <form id="loginForm" novalidate>
+        <div class="input-group">
+          <label for="email">Email</label>
+          <div class="input-box">
+            <span class="input-icon"><i class="fa-regular fa-envelope" aria-hidden="true"></i></span>
+            <input type="email" id="email" name="email" placeholder="email@example.com" autocomplete="email" required>
+          </div>
         </div>
 
-    </main>
+        <div class="input-group">
+          <div class="password-label">
+            <label for="password">Fjalëkalimi</label>
+            <a href="#" id="forgotLink">Keni harruar fjalëkalimin?</a>
+          </div>
+          <div class="input-box">
+            <span class="input-icon"><i class="fa-solid fa-lock" aria-hidden="true"></i></span>
+            <input type="password" id="password" name="password" placeholder="Shkruani fjalëkalimin" autocomplete="current-password" required>
+            <button type="button" class="toggle-password" id="togglePassword" aria-label="Shfaq fjalëkalimin" aria-pressed="false">
+              <i class="fa-regular fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
 
+        <div class="remember-section">
+          <label class="remember">
+            <input type="checkbox" id="remember" name="remember">
+            <span>Më mbaj mend</span>
+          </label>
+        </div>
+
+        <button type="submit" class="login-button" id="loginBtn">
+          <span>Hyr</span>
+          <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </button>
+
+        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <p class="signup-note">Nuk keni llogari? <a href="index.html#contact">Kontaktoni ekipin tonë</a></p>
+
+      <div class="footer">&copy; 2026 WORLD Travel. Të gjitha të drejtat e rezervuara.</div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('loginForm');
+    const email = document.getElementById('email');
+    const password = document.getElementById('password');
+    const message = document.getElementById('formMessage');
+    const toggle = document.getElementById('togglePassword');
+    const forgotLink = document.getElementById('forgotLink');
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = 'form-message ' + (type || '');
+    }
+
+    toggle.addEventListener('click', () => {
+      const isHidden = password.type === 'password';
+      password.type = isHidden ? 'text' : 'password';
+      toggle.setAttribute('aria-pressed', String(isHidden));
+      toggle.setAttribute('aria-label', isHidden ? 'Fshih fjalëkalimin' : 'Shfaq fjalëkalimin');
+      toggle.innerHTML = isHidden
+        ? '<i class="fa-regular fa-eye-slash" aria-hidden="true"></i>'
+        : '<i class="fa-regular fa-eye" aria-hidden="true"></i>';
+    });
+
+    forgotLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      showMessage('Për rikthimin e fjalëkalimit, ju lutemi kontaktoni ekipin e WORLD Travel.', 'info');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showMessage('', '');
+
+      const emailValue = email.value.trim();
+      const passwordValue = password.value.trim();
+
+      if (!emailValue || !passwordValue) {
+        showMessage('Ju lutemi plotësoni email-in dhe fjalëkalimin.', 'error');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+        showMessage('Ju lutemi shkruani një email të vlefshëm.', 'error');
+        email.focus();
+        return;
+      }
+      if (passwordValue.length < 6) {
+        showMessage('Fjalëkalimi duhet të ketë të paktën 6 karaktere.', 'error');
+        password.focus();
+        return;
+      }
+
+      // Demo/front-end only: real authentication requires a backend.
+      const btn = document.getElementById('loginBtn');
+      btn.disabled = true;
+      btn.innerHTML = '<span>Duke u verifikuar...</span>';
+      setTimeout(() => {
+        showMessage('Hyrja nuk është aktive ende. Llogaritë menaxhohen nga ekipi i WORLD Travel.', 'info');
+        btn.disabled = false;
+        btn.innerHTML = '<span>Hyr</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i>';
+      }, 500);
+    });
+  </script>
 </body>
 </html>

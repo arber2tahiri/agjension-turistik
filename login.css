@@ -14,6 +14,8 @@ body {
 .login-header {
   background: #ffffff;
   border-bottom: 1px solid #e5e7eb;
+  position: relative;
+  z-index: 2;
 }
 
 .login-header nav ul {
@@ -44,11 +46,16 @@ body {
   border-radius: 8px;
 }
 
+.contact-btn:hover {
+  background: #095f86;
+}
+
 .background {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   background: linear-gradient(135deg, #eaf6fb 0%, #f7fbfd 50%, #eef7f1 100%);
+  pointer-events: none;
 }
 
 .glow {
@@ -80,24 +87,41 @@ body {
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
+  position: relative;
+  z-index: 1;
 }
 
 .login-card {
   width: 100%;
-  max-width: 440px;
+  max-width: 460px;
   background: #ffffff;
   border-radius: 16px;
   padding: 32px;
   box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
 }
 
-.welcome-text {
-  margin-bottom: 24px;
+.brand-mark {
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0b76a8;
+  margin-bottom: 10px;
 }
 
-.welcome-text p {
+.login-card h1 {
+  font-size: 28px;
+  line-height: 1.2;
+  margin-bottom: 8px;
+  color: #0f2940;
+}
+
+.welcome-text {
   color: #6b7280;
   line-height: 1.6;
+  margin-bottom: 24px;
+  font-size: 15px;
 }
 
 .input-group {
@@ -109,6 +133,7 @@ body {
   font-size: 14px;
   font-weight: 600;
   margin-bottom: 8px;
+  color: #243b53;
 }
 
 .password-label {
@@ -116,6 +141,7 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
+  gap: 12px;
 }
 
 .password-label label {
@@ -126,6 +152,11 @@ body {
   font-size: 13px;
   color: #0b76a8;
   text-decoration: none;
+  white-space: nowrap;
+}
+
+.password-label a:hover {
+  text-decoration: underline;
 }
 
 .input-box {
@@ -136,12 +167,14 @@ body {
   border-radius: 10px;
   padding: 0 14px;
   background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .input-icon {
   color: #6b7280;
-  font-size: 14px;
-  min-width: 20px;
+  font-size: 15px;
+  min-width: 18px;
+  text-align: center;
 }
 
 .input-box input {
@@ -150,7 +183,13 @@ body {
   outline: 0;
   padding: 14px 0;
   font-size: 15px;
+  font-family: inherit;
   background: transparent;
+  color: #1f2937;
+}
+
+.input-box input::placeholder {
+  color: #9ca3af;
 }
 
 .input-box:focus-within {
@@ -158,8 +197,22 @@ body {
   box-shadow: 0 0 0 3px rgba(11, 118, 168, 0.1);
 }
 
+.toggle-password {
+  border: 0;
+  background: transparent;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 6px;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.toggle-password:hover {
+  color: #0b76a8;
+}
+
 .remember-section {
-  margin: 8px 0 22px;
+  margin: 6px 0 22px;
 }
 
 .remember {
@@ -168,6 +221,13 @@ body {
   gap: 10px;
   font-size: 14px;
   color: #4b5563;
+  cursor: pointer;
+}
+
+.remember input {
+  width: 16px;
+  height: 16px;
+  accent-color: #0b76a8;
 }
 
 .login-button {
@@ -179,19 +239,61 @@ body {
   color: #fff;
   font-size: 16px;
   font-weight: 600;
+  font-family: inherit;
   cursor: pointer;
   display: inline-flex;
   justify-content: center;
   align-items: center;
   gap: 10px;
+  transition: background-color 0.2s;
 }
 
 .login-button:hover {
   background: #095f86;
 }
 
+.login-button:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.form-message {
+  min-height: 1.2em;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #4b5563;
+}
+
+.form-message.error {
+  color: #b42318;
+}
+
+.form-message.info {
+  color: #0b5f86;
+}
+
+.signup-note {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.signup-note a {
+  color: #0b76a8;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.signup-note a:hover {
+  text-decoration: underline;
+}
+
 .footer {
   margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #eef2f7;
   text-align: center;
   font-size: 13px;
   color: #6b7280;
@@ -200,6 +302,10 @@ body {
 @media (max-width: 600px) {
   .login-card {
     padding: 24px;
+  }
+
+  .login-card h1 {
+    font-size: 24px;
   }
 
   .password-label {
