@@ -1,7 +1,4 @@
-﻿{
+{
   "cleanUrls": true,
-  "trailingSlash": false,
-  "installCommand": "",
-  "buildCommand": "",
-  "outputDirectory": "."
+  "trailingSlash": false
 }
