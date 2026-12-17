@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in || Sign up WORLD Travel</title>
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.1/css/all.min.css" integrity="sha512-KfkfwYDsLkIlwQp6LFnl8zNdLGxu9YAA1QvwINks4PhcElQSvqcyVLLD9aMhXd13uQjoXtEKNosOWaZqXgel0g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="login.css">
+</head>
+<header class="login-header">
+    <nav>
+        <ul>
+            <li><a href="index.html">Turizëm</a></li>
+            <li><a href="hoteleria.html">Hoteleri</a></li>
+            <li><a href="Historiku.html">Historiku</a></li>
+            <li><a href="login.html" class="active">Login</a></li>
+            <li>
+                <a href="index.html#contact" class="contact-btn">
+                    Na kontakto
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<body>
+
+       <div class="background">
+        <div class="glow glow-one"></div>
+        <div class="glow glow-two"></div>
+    </div>
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <div class="welcome-text">
+                <p>Enter your details to access your account.</p>
+            </div>
+
+            <form action="#" method="POST">
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+
+                    <div class="input-box">
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <div class="password-label">
+                        <label for="password">Password</label>
+                        <a href="#">Forgot Password?</a>
+                    </div>
+
+                    <div class="input-box">
+                        <span class="input-icon">🔒</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <div class="remember-section">
+                    <label class="remember">
+                        <input type="checkbox" name="remember">
+                        <span>Remember me</span>
+                    </label>
+                </div>
+
+                <button type="submit" class="login-button">
+                    Sign In
+                    <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="footer">
+                © 2026 NovaSpace. All rights reserved.
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

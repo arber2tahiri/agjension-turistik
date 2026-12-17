@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORLD Travel - Agjenci turistike</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span>Tiranë, Shqipëri</span>
+      <span>info@worldtravel.al &nbsp;|&nbsp; +355 4 000 0000 &nbsp;|&nbsp; E hënë - E shtunë, 09:00 - 18:00</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <a href="index.html" class="logo-link"><img src="img/logo.png" alt="WORLD Travel" class="logo1"></a>
+      <nav>
+        <ul>
+          <li><a href="index.html" class="active">Turizëm</a></li>
+          <li><a href="hoteleria.html">Hoteleri</a></li>
+          <li><a href="Historiku.html">Historiku</a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+      <a href="#kontakt" class="btn btn-sm">Na kontakto</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <video autoplay muted loop playsinline class="video" poster="img/traveling1.jpg">
+      <source src="video1.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1>Zbuloni botën me WORLD Travel</h1>
+      <p>Tura kulturore, aventuriere dhe natyrore në Shqipëri, Ballkan dhe më gjerë, me guida lokale me përvojë.</p>
+      <div class="hero-actions">
+        <a href="#destinacione" class="btn">Shiko ofertat</a>
+        <a href="hoteleria.html" class="btn btn-outline">Gjej hotel</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <form class="search-box" action="hoteleria.html" method="get">
+      <label>Destinacioni
+        <select name="destinacioni"><option>Të gjitha</option><option>Venecia</option><option>Barcelona</option><option>Milano</option><option>Amsterdam</option><option>Berlin</option><option>Antalia</option><option>Budapest</option><option>New York</option><option>Paris</option><option>Tokyo</option><option>Toronto</option><option>Sydney</option><option>Zurich</option><option>Roma</option></select>
+      </label>
+      <label>Data e nisjes
+        <input type="date" name="nisja">
+      </label>
+      <label>Data e kthimit
+        <input type="date" name="kthimi">
+      </label>
+      <label>Udhëtarë
+        <select name="udhetare"><option>1 i rritur</option><option selected>2 të rritur</option><option>3 të rritur</option><option>4+ të rritur</option></select>
+      </label>
+      <button type="submit" class="btn">Kërko</button>
+    </form>
+  </div>
+
+  <section class="stats">
+    <div class="container stats-grid">
+      <div><strong>2015</strong><span>Themeluar në Tiranë</span></div>
+      <div><strong>14</strong><span>Destinacione turistike</span></div>
+      <div><strong>20</strong><span>Hotele të zgjedhura</span></div>
+      <div><strong>Guida</strong><span>Lokale me përvojë</span></div>
+    </div>
+  </section>
+
+  <section id="destinacione" class="section">
+    <div class="container">
+      <div class="section-head">
+        <h2>Destinacionet popullore</h2>
+        <p>Zgjidhni destinacionin tuaj të radhës dhe shihni hotelet e disponueshme.</p>
+      </div>
+      <div class="dest-grid">
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/venecia.jpg" alt="Venecia" loading="lazy"><span class="tag">Itali</span></a>
+          <div class="dest-body">
+            <h3>Venecia</h3>
+            <p>Qyteti i kanaleve, urave dhe gondolave.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/barcelona.webp" alt="Barcelona" loading="lazy"><span class="tag">Spanjë</span></a>
+          <div class="dest-body">
+            <h3>Barcelona</h3>
+            <p>Arkitekturë unike, plazhe dhe jetë e gjallë.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/milano.jpg" alt="Milano" loading="lazy"><span class="tag">Itali</span></a>
+          <div class="dest-body">
+            <h3>Milano</h3>
+            <p>Kryeqyteti i modës dhe i dizajnit evropian.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/amsterdam.jpg" alt="Amsterdam" loading="lazy"><span class="tag">Holandë</span></a>
+          <div class="dest-body">
+            <h3>Amsterdam</h3>
+            <p>Kanale piktoreske, muzeume dhe biçikleta.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/berlin.jpg" alt="Berlin" loading="lazy"><span class="tag">Gjermani</span></a>
+          <div class="dest-body">
+            <h3>Berlin</h3>
+            <p>Histori, art dhe kulturë bashkëkohore.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/antalia.jpg" alt="Antalia" loading="lazy"><span class="tag">Turqi</span></a>
+          <div class="dest-body">
+            <h3>Antalia</h3>
+            <p>Pushime buzë detit në bregdetin turk.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/budapesti.webp" alt="Budapest" loading="lazy"><span class="tag">Hungari</span></a>
+          <div class="dest-body">
+            <h3>Budapest</h3>
+            <p>Perla e Danubit me banja termale historike.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/New-York.avif" alt="New York" loading="lazy"><span class="tag">SHBA</span></a>
+          <div class="dest-body">
+            <h3>New York</h3>
+            <p>Qyteti që nuk fle kurrë.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/Paris.jpg" alt="Paris" loading="lazy"><span class="tag">Francë</span></a>
+          <div class="dest-body">
+            <h3>Paris</h3>
+            <p>Qyteti i dritave, artit dhe romancës.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/Tokyo.jpg" alt="Tokyo" loading="lazy"><span class="tag">Japoni</span></a>
+          <div class="dest-body">
+            <h3>Tokyo</h3>
+            <p>Traditë e lashtë dhe teknologji e së ardhmes.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/Toronto.jpg" alt="Toronto" loading="lazy"><span class="tag">Kanada</span></a>
+          <div class="dest-body">
+            <h3>Toronto</h3>
+            <p>Metropoli shumëkulturor i Kanadasë.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/Sydny.jpg" alt="Sydney" loading="lazy"><span class="tag">Australi</span></a>
+          <div class="dest-body">
+            <h3>Sydney</h3>
+            <p>Porti i famshëm dhe plazhet australiane.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/Zurich.jpg" alt="Zurich" loading="lazy"><span class="tag">Zvicër</span></a>
+          <div class="dest-body">
+            <h3>Zurich</h3>
+            <p>Liqen, Alpe dhe elegancë zvicerane.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+        <article class="dest-card">
+          <a href="hoteleria.html" class="dest-media"><img src="img/Rome.jpg" alt="Roma" loading="lazy"><span class="tag">Itali</span></a>
+          <div class="dest-body">
+            <h3>Roma</h3>
+            <p>Qyteti i përjetshëm me shekuj histori.</p>
+            <a href="hoteleria.html" class="dest-link">Shiko hotelet</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-cream">
+    <div class="container">
+      <div class="section-head">
+        <h2>Llojet e udhëtimeve</h2>
+        <p>Organizojmë tura për çdo shije, në Shqipëri dhe në rajonin e Ballkanit.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature"><h3>Tura kulturore</h3><p>Qytete historike, muzeume dhe trashëgimi kulturore, të udhëhequra nga guida që i njohin vendet nga afër.</p></div>
+        <div class="feature"><h3>Tura aventuriere</h3><p>Itinerare për ata që duan të eksplorojnë, me stafin tonë të përkushtuar pranë jush gjatë gjithë rrugës.</p></div>
+        <div class="feature"><h3>Tura natyrore</h3><p>Male, liqene dhe bregdet: eksperienca autentike në natyrën e Shqipërisë dhe të Ballkanit.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="shiriti">
+    <div class="container shiriti-inner">
+      <p class="txt-shiriti">Për të rezervuar bileta për vende të tjera turistike</p>
+      <a href="#kontakt" class="btn">Kliko këtu</a>
+    </div>
+  </section>
+
+  <section id="rreth-nesh" class="section">
+    <div class="container">
+      <div class="history-section">
+        <div class="text-container">
+          <h2>Rreth nesh</h2>
+          <p>WORLD Travel është një kompani turistike e themeluar në vitin 2015 me qendër në Tiranë, Shqipëri. Kompania është e specializuar në organizimin e tureve kulturore, aventuriere dhe natyrore në Shqipëri dhe në rajonin e Ballkanit. Me një staf të përkushtuar dhe guida lokale me përvojë, WORLD Travel ofron eksperienca autentike për turistët vendas dhe të huaj.</p>
+          <a href="Historiku.html" class="read-more">Më shumë...</a>
+        </div>
+        <div class="image-container"><img src="img/world travel.png" alt="Historiku i WORLD Travel"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="kontakt">
+    <div class="container footer-grid">
+      <div>
+        <h4>WORLD Travel</h4>
+        <p>Agjenci turistike me qendër në Tiranë. Tura kulturore, aventuriere dhe natyrore që nga viti 2015.</p>
+      </div>
+      <div>
+        <h4>Lidhje të shpejta</h4>
+        <ul><li><a href="index.html">Turizëm</a></li><li><a href="hoteleria.html">Hoteleri</a></li><li><a href="Historiku.html">Historiku</a></li><li><a href="login.html">Login</a></li></ul>
+      </div>
+      <div>
+        <h4>Destinacione</h4>
+        <ul><li><a href="hoteleria.html">Venecia</a></li><li><a href="hoteleria.html">Barcelona</a></li><li><a href="hoteleria.html">Milano</a></li><li><a href="hoteleria.html">Amsterdam</a></li><li><a href="hoteleria.html">Berlin</a></li><li><a href="hoteleria.html">Antalia</a></li></ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul class="plain"><li>Tiranë, Shqipëri</li><li>info@worldtravel.al</li><li>+355 4 000 0000</li><li>E hënë - E shtunë, 09:00 - 18:00</li></ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p>&copy; 2025 Zonë Turizmi - Të gjitha të drejtat janë të rezervuara</p></div>
+  </footer>
+</body>
+</html>

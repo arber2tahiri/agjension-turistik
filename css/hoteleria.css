@@ -1,0 +1,525 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.7;
+  color: #382d2d;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(179, 125, 179, .45);
+  outline-offset: 3px;
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: .6rem 2rem;
+  background: #fff;
+  box-shadow: 0 4px 16px rgba(0,0,0,.07);
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+}
+
+.logo-link {
+  display: flex;
+  align-items: center;
+}
+
+.logo1 {
+  height: 72px;
+  width: auto;
+  display: block;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: .4rem;
+}
+
+nav ul li a {
+  display: inline-block;
+  padding: .5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 600;
+  font-size: .95rem;
+  transition: color .3s ease, background .3s ease;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: rgb(179, 125, 179);
+  background: rgba(179, 125, 179, .1);
+}
+
+/* INTRO */
+
+.page-intro {
+  padding: 9rem 2rem 2rem;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-block;
+  color: #a66da6;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: .55rem;
+}
+
+.page-intro h1 {
+  font-size: clamp(2rem, 4vw, 2.7rem);
+  font-weight: 700;
+  color: #333;
+  line-height: 1.2;
+}
+
+.page-intro h1::after {
+  content: "";
+  display: block;
+  width: 70px;
+  height: 3px;
+  margin: .8rem auto 0;
+  background: rgb(179, 125, 179);
+  border-radius: 3px;
+}
+
+.page-intro p {
+  color: #6e6363;
+  margin-top: 1rem;
+  font-size: 1.02rem;
+}
+
+/* HOTELS */
+
+.hotels {
+  padding: 1.5rem 2rem 4.5rem;
+  max-width: 1400px;
+  margin: auto;
+}
+
+/* FILTERS */
+
+.hotel-tools {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.7fr) minmax(170px, 1fr) minmax(170px, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+  padding: 1.2rem;
+  margin-bottom: 1.2rem;
+  background: #fcf9fc;
+  border: 1px solid #eadbea;
+  border-radius: 14px;
+}
+
+.search-wrap,
+.filter-wrap,
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hotel-tools label,
+.form-field label {
+  color: #514451;
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.hotel-tools input,
+.hotel-tools select,
+.form-field input,
+.form-field select {
+  width: 100%;
+  min-height: 45px;
+  border: 1px solid #ded2de;
+  border-radius: 8px;
+  padding: .65rem .8rem;
+  background: #fff;
+  color: #382d2d;
+  font: inherit;
+  font-size: .88rem;
+}
+
+.hotel-tools input:focus,
+.hotel-tools select:focus,
+.form-field input:focus,
+.form-field select:focus {
+  border-color: #b37db3;
+  outline: 3px solid rgba(179,125,179,.13);
+}
+
+.clear-filters {
+  min-height: 45px;
+  padding: .65rem 1rem;
+  border: 1px solid #b37db3;
+  border-radius: 8px;
+  background: #fff;
+  color: #875687;
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.clear-filters:hover {
+  background: #b37db3;
+  color: #fff;
+}
+
+.results-line {
+  color: #756875;
+  font-size: .88rem;
+  margin: 0 0 1rem .2rem;
+}
+
+/* HOTEL CARDS - 4 NE NJE RRESHT */
+
+.hotel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 26px;
+}
+
+.hotel-card {
+  flex: 0 0 calc((100% - 78px) / 4);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #eadbea;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(128,0,128,.08);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.hotel-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(128,0,128,.16);
+}
+
+.hotel-card[hidden] {
+  display: none;
+}
+
+/* CARD IMAGE */
+
+.card-media {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.card-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s ease;
+}
+
+.hotel-card:hover .card-media img {
+  transform: scale(1.045);
+}
+
+/* COUNTRY AND CONTINENT BADGES */
+
+.badge,
+.continent-tag {
+  position: absolute;
+  top: 12px;
+  padding: .28rem .75rem;
+  background: rgba(255,255,255,.94);
+  color: #493849;
+  font-size: .76rem;
+  font-weight: 600;
+  border-radius: 20px;
+  border: 1px solid #d9b9d9;
+}
+
+.badge {
+  left: 12px;
+}
+
+.continent-tag {
+  right: 12px;
+}
+
+/* CARD BODY */
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.15rem 1.25rem 1.3rem;
+}
+
+.hotel-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: .2rem;
+}
+
+.hotel-name {
+  color: #6e6363;
+  font-size: .9rem;
+  line-height: 1.5;
+  min-height: 2.7em;
+}
+
+.price-note {
+  color: #906590;
+  font-size: .78rem;
+  margin: .85rem 0 1rem;
+}
+
+/* RESERVE BUTTON */
+
+.card-link {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: .55rem 1.3rem;
+  border: 2px solid #a66da6;
+  border-radius: 7px;
+  background: #a66da6;
+  color: #fff;
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease;
+}
+
+.card-link:hover {
+  background: #fff;
+  color: #875687;
+}
+
+.no-results {
+  text-align: center;
+  color: #756875;
+  padding: 3rem 1rem;
+}
+
+/* FOOTER */
+
+footer {
+  background: #6e6363;
+  color: #fff;
+  text-align: center;
+  padding: 1.4rem 1rem;
+  font-size: .9rem;
+}
+
+/* BOOKING MODAL */
+
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal.show {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(30,20,30,.62);
+}
+
+.booking-dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 620px);
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.25);
+}
+
+.booking-dialog h2 {
+  color: #382d2d;
+  font-size: 1.7rem;
+  line-height: 1.3;
+}
+
+.modal-description {
+  color: #756875;
+  font-size: .88rem;
+  margin: .5rem 0 1.3rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  border: 0;
+  background: transparent;
+  color: #756875;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+#bookingForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.submit-booking {
+  border: 0;
+  border-radius: 8px;
+  padding: .85rem 1rem;
+  background: #a66da6;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit-booking:hover {
+  background: #875687;
+}
+
+.form-message {
+  color: #4d8058;
+  font-size: .84rem;
+}
+
+.form-message.error {
+  color: #b33b3b;
+}
+
+/* RESPONSIVE DESIGN */
+
+/* 3 KARTA */
+@media (max-width: 1200px) {
+  .hotel-card {
+    flex-basis: calc((100% - 52px) / 3);
+  }
+}
+
+/* 2 KARTA */
+@media (max-width: 900px) {
+  .hotel-card {
+    flex-basis: calc((100% - 26px) / 2);
+  }
+}
+
+@media (max-width: 850px) {
+  .hotel-tools {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .search-wrap {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 1 KARTË NË TELEFON */
+@media (max-width: 600px) {
+  header {
+    padding: .5rem 1rem;
+    flex-wrap: wrap;
+  }
+
+  .logo1 {
+    height: 52px;
+  }
+
+  nav ul {
+    gap: 0;
+  }
+
+  nav ul li a {
+    padding: .4rem .5rem;
+    font-size: .78rem;
+  }
+
+  .page-intro {
+    padding: 8rem 1rem 1.5rem;
+  }
+
+  .hotels {
+    padding: 1rem 1rem 3rem;
+  }
+
+  .hotel-tools {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+
+  .search-wrap {
+    grid-column: auto;
+  }
+
+  .hotel-card {
+    flex-basis: 100%;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-dialog {
+    padding: 1.5rem 1.1rem;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

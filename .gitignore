@@ -1,0 +1,8 @@
+# Large media (too big for GitHub; host externally for web use)
+video1.mp4
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+*.log
+.vscode/

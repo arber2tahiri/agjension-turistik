@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hoteleri | WORLD Travel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/hoteleria.css">
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo-link"><img src="img/logo.png" alt="WORLD Travel" class="logo1"></a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Turizëm</a></li>
+        <li><a href="hoteleria.html" class="active">Hoteleri</a></li>
+        <li><a href="Historiku.html">Historiku</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="page-intro">
+    <span class="eyebrow">WORLD TRAVEL · QËNDRO ME REHAT</span>
+    <h1>Gjej hotelin ideal</h1>
+    <p>Zbulo destinacione të veçanta dhe dërgo kërkesën tënde për rezervim direkt te ne.</p>
+  </section>
+
+  <main>
+    <section class="hotels">
+      <div class="hotel-tools">
+        <div class="search-wrap">
+          <label for="hotelSearch">Kërko hotel ose destinacion</label>
+          <input id="hotelSearch" type="search" placeholder="p.sh. Roma, Itali, NH Collection..." autocomplete="off">
+        </div>
+        <div class="filter-wrap">
+          <label for="continentFilter">Kontinenti</label>
+          <select id="continentFilter">
+            <option value="all">Të gjitha kontinentet</option>
+            <option value="Europe">Evropë</option>
+            <option value="Asia">Azi</option>
+            <option value="America">Amerikë</option>
+          </select>
+        </div>
+        <div class="filter-wrap">
+          <label for="countryFilter">Shteti</label>
+          <select id="countryFilter">
+            <option value="all">Të gjitha shtetet</option>
+          </select>
+        </div>
+        <button type="button" class="clear-filters" id="clearFilters">Pastro filtrat</button>
+      </div>
+
+      <div class="results-line">
+        <p id="resultsCount" aria-live="polite">Po shfaqen të gjitha destinacionet</p>
+      </div>
+
+      <div class="hotel-grid" id="hotelGrid">
+
+      <article class="hotel-card" data-city="venecia" data-country="itali" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/venecia.jpg" alt="Venecia" loading="lazy">
+          <span class="badge">Itali</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>Venecia</h3>
+          <p class="hotel-name">NH Collection Venezia Grand Hotel Palazzo dei Dogi</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Venecia" data-hotel="NH Collection Venezia Grand Hotel Palazzo dei Dogi">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="barcelona" data-country="spanjë" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/barcelona.webp" alt="Barcelona" loading="lazy">
+          <span class="badge">Spanjë</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>Barcelona</h3>
+          <p class="hotel-name">NH Collection Barcelona Calderón</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Barcelona" data-hotel="NH Collection Barcelona Calderón">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="milano" data-country="itali" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/milano.jpg" alt="Milano" loading="lazy">
+          <span class="badge">Itali</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>Milano</h3>
+          <p class="hotel-name">NH Collection Milano President</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Milano" data-hotel="NH Collection Milano President">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="amsterdam" data-country="holandë" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/amsterdam.jpg" alt="Amsterdam" loading="lazy">
+          <span class="badge">Holandë</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>Amsterdam</h3>
+          <p class="hotel-name">Anantara Grand Krasnapolsky</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Amsterdam" data-hotel="Anantara Grand Krasnapolsky">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="berlin" data-country="gjermani" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/berlin.jpg" alt="Berlin" loading="lazy">
+          <span class="badge">Gjermani</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>Berlin</h3>
+          <p class="hotel-name">NH Collection Berlin Mitte Friedrichstrasse</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Berlin" data-hotel="NH Collection Berlin Mitte Friedrichstrasse">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="antalia" data-country="turqi" data-continent="Asia">
+        <div class="card-media">
+          <img src="img/antalia.jpg" alt="Antalia" loading="lazy">
+          <span class="badge">Turqi</span>
+          <span class="continent-tag">Azi</span>
+        </div>
+        <div class="card-body">
+          <h3>Antalia</h3>
+          <p class="hotel-name">Lara Barut Collection</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Antalia" data-hotel="Lara Barut Collection">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="budapest" data-country="hungari" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/budapesti.webp" alt="Budapest" loading="lazy">
+          <span class="badge">Hungari</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>Budapest</h3>
+          <p class="hotel-name">Hotelet NH në Budapest</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Budapest" data-hotel="Hotelet NH në Budapest">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="new york" data-country="shba" data-continent="America">
+        <div class="card-media">
+          <img src="img/New-York.avif" alt="New York" loading="lazy">
+          <span class="badge">SHBA</span>
+          <span class="continent-tag">Amerikë</span>
+        </div>
+        <div class="card-body">
+          <h3>New York</h3>
+          <p class="hotel-name">NH Collection New York Madison Avenue</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="New York" data-hotel="NH Collection New York Madison Avenue">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="paris" data-country="francë" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/Paris.jpg" alt="Paris" loading="lazy">
+          <span class="badge">Francë</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>Paris</h3>
+          <p class="hotel-name">InterContinental Paris Le Grand</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Paris" data-hotel="InterContinental Paris Le Grand">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="tokyo" data-country="japoni" data-continent="Asia">
+        <div class="card-media">
+          <img src="img/Tokyo.jpg" alt="Tokyo" loading="lazy">
+          <span class="badge">Japoni</span>
+          <span class="continent-tag">Azi</span>
+        </div>
+        <div class="card-body">
+          <h3>Tokyo</h3>
+          <p class="hotel-name">Keio Plaza Hotel Tokyo Premier Grand</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Tokyo" data-hotel="Keio Plaza Hotel Tokyo Premier Grand">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="toronto" data-country="kanada" data-continent="America">
+        <div class="card-media">
+          <img src="img/Toronto.jpg" alt="Toronto" loading="lazy">
+          <span class="badge">Kanada</span>
+          <span class="continent-tag">Amerikë</span>
+        </div>
+        <div class="card-body">
+          <h3>Toronto</h3>
+          <p class="hotel-name">X Toronto by Library Collection</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Toronto" data-hotel="X Toronto by Library Collection">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="sydney" data-country="australi" data-continent="Asia">
+        <div class="card-media">
+          <img src="img/Sydny.jpg" alt="Sydney" loading="lazy">
+          <span class="badge">Australi</span>
+          <span class="continent-tag">Azi</span>
+        </div>
+        <div class="card-body">
+          <h3>Sydney</h3>
+          <p class="hotel-name">Crown Towers Sydney</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Sydney" data-hotel="Crown Towers Sydney">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="zurich" data-country="zvicër" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/Zurich.jpg" alt="Zurich" loading="lazy">
+          <span class="badge">Zvicër</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>Zurich</h3>
+          <p class="hotel-name">Park Hyatt Zurich</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Zurich" data-hotel="Park Hyatt Zurich">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="roma" data-country="itali" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/Rome.jpg" alt="Roma" loading="lazy">
+          <span class="badge">Itali</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>Roma</h3>
+          <p class="hotel-name">NH Collection Roma Fori Imperiali</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Roma" data-hotel="NH Collection Roma Fori Imperiali">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="london" data-country="britani e madhe" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/London33.jpg" alt="London" loading="lazy">
+          <span class="badge">Britani e Madhe</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>London</h3>
+          <p class="hotel-name">nhow London</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="London" data-hotel="nhow London">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="seul" data-country="kore e jugut" data-continent="Asia">
+        <div class="card-media">
+          <img src="img/Suel.jpg" alt="Seul" loading="lazy">
+          <span class="badge">Kore e Jugut</span>
+          <span class="continent-tag">Azi</span>
+        </div>
+        <div class="card-body">
+          <h3>Seul</h3>
+          <p class="hotel-name">The Westin Josun Seoul</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Seul" data-hotel="The Westin Josun Seoul">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="kuala lumpur" data-country="malajzi" data-continent="Asia">
+        <div class="card-media">
+          <img src="img/Kuala.jpg" alt="Kuala Lumpur" loading="lazy">
+          <span class="badge">Malajzi</span>
+          <span class="continent-tag">Azi</span>
+        </div>
+        <div class="card-body">
+          <h3>Kuala Lumpur</h3>
+          <p class="hotel-name">The Ruma Hotel and Residences</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Kuala Lumpur" data-hotel="The Ruma Hotel and Residences">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="singapor" data-country="singapor" data-continent="Asia">
+        <div class="card-media">
+          <img src="img/Singapor.avif" alt="Singapor" loading="lazy">
+          <span class="badge">Singapor</span>
+          <span class="continent-tag">Azi</span>
+        </div>
+        <div class="card-body">
+          <h3>Singapor</h3>
+          <p class="hotel-name">Four Seasons Hotel Singapore</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Singapor" data-hotel="Four Seasons Hotel Singapore">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="bangkok" data-country="tajlandë" data-continent="Asia">
+        <div class="card-media">
+          <img src="img/Bangoko.jpg" alt="Bangkok" loading="lazy">
+          <span class="badge">Tajlandë</span>
+          <span class="continent-tag">Azi</span>
+        </div>
+        <div class="card-body">
+          <h3>Bangkok</h3>
+          <p class="hotel-name">Sindhorn Kempinski Hotel Bangkok</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Bangkok" data-hotel="Sindhorn Kempinski Hotel Bangkok">Rezervo</button>
+        </div>
+      </article>
+      <article class="hotel-card" data-city="dublin" data-country="irlandë" data-continent="Europe">
+        <div class="card-media">
+          <img src="img/dublin.jpeg" alt="Dublin" loading="lazy">
+          <span class="badge">Irlandë</span>
+          <span class="continent-tag">Evropë</span>
+        </div>
+        <div class="card-body">
+          <h3>Dublin</h3>
+          <p class="hotel-name">The Marker Hotel</p>
+          <p class="price-note">Çmimi dhe disponueshmëria sipas kërkesës</p>
+          <button class="card-link reserve-btn" type="button"
+            data-city="Dublin" data-hotel="The Marker Hotel">Rezervo</button>
+        </div>
+      </article>
+      </div>
+      <p class="no-results" id="noResults" hidden>Nuk u gjet asnjë hotel me këto kritere. Provo një kërkim tjetër.</p>
+    </section>
+  </main>
+
+  <div class="modal" id="bookingModal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal></div>
+    <section class="booking-dialog" role="dialog" aria-modal="true" aria-labelledby="bookingTitle">
+      <button class="modal-close" type="button" aria-label="Mbyll" data-close-modal>&times;</button>
+      <span class="eyebrow">WORLD TRAVEL</span>
+      <h2 id="bookingTitle">Kërko rezervim</h2>
+      <p class="modal-description">Plotëso të dhënat dhe ekipi ynë do të kontaktojë për ofertën dhe disponueshmërinë.</p>
+      <form id="bookingForm">
+        <div class="form-field">
+          <label for="selectedHotel">Hoteli</label>
+          <input id="selectedHotel" name="hotel" readonly required>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="fullName">Emri dhe mbiemri</label>
+            <input id="fullName" name="name" type="text" placeholder="Emri juaj" required>
+          </div>
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="email@example.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="arrival">Data e hyrjes</label>
+            <input id="arrival" name="arrival" type="date" required>
+          </div>
+          <div class="form-field">
+            <label for="departure">Data e daljes</label>
+            <input id="departure" name="departure" type="date" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="guests">Numri i mysafirëve</label>
+          <select id="guests" name="guests">
+            <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5+</option>
+          </select>
+        </div>
+        <button class="submit-booking" type="submit">Dërgo kërkesën</button>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+    </section>
+  </div>
+
+  <footer><p>&copy; 2026 WORLD Travel - Të gjitha të drejtat janë të rezervuara</p></footer>
+
+  <script>
+    const cards = [...document.querySelectorAll(".hotel-card")];
+    const searchInput = document.getElementById("hotelSearch");
+    const continentFilter = document.getElementById("continentFilter");
+    const countryFilter = document.getElementById("countryFilter");
+    const resultsCount = document.getElementById("resultsCount");
+    const noResults = document.getElementById("noResults");
+
+    // Mbush filtrin e shteteve nga kartat ekzistuese.
+    const countries = [...new Set(cards.map(card => card.dataset.country))]
+      .sort((a, b) => a.localeCompare(b, "sq"));
+    countries.forEach(country => {
+      const option = document.createElement("option");
+      option.value = country;
+      option.textContent = country.charAt(0).toUpperCase() + country.slice(1);
+      countryFilter.appendChild(option);
+    });
+
+    function filterHotels() {
+      const term = searchInput.value.trim().toLocaleLowerCase("sq");
+      const continent = continentFilter.value;
+      const country = countryFilter.value;
+      let visible = 0;
+
+      cards.forEach(card => {
+        const searchable = `${card.dataset.city} ${card.dataset.country} ${card.querySelector(".hotel-name").textContent}`.toLocaleLowerCase("sq");
+        const matches = searchable.includes(term)
+          && (continent === "all" || card.dataset.continent === continent)
+          && (country === "all" || card.dataset.country === country);
+        card.hidden = !matches;
+        if (matches) visible++;
+      });
+
+      resultsCount.textContent = `U gjetën ${visible} nga ${cards.length} hotele`;
+      noResults.hidden = visible !== 0;
+    }
+
+    searchInput.addEventListener("input", filterHotels);
+    continentFilter.addEventListener("change", () => {
+      countryFilter.value = "all";
+      filterHotels();
+    });
+    countryFilter.addEventListener("change", filterHotels);
+    document.getElementById("clearFilters").addEventListener("click", () => {
+      searchInput.value = "";
+      continentFilter.value = "all";
+      countryFilter.value = "all";
+      filterHotels();
+    });
+
+    // Pranon edhe kërkim të ardhur nga URL, p.sh. hoteleria.html?q=Roma
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("q")) searchInput.value = params.get("q");
+    filterHotels();
+
+    const modal = document.getElementById("bookingModal");
+    const hotelInput = document.getElementById("selectedHotel");
+    const bookingForm = document.getElementById("bookingForm");
+    const formMessage = document.getElementById("formMessage");
+
+    function closeModal() {
+      modal.classList.remove("show");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("modal-open");
+    }
+
+    document.querySelectorAll(".reserve-btn").forEach(button => {
+      button.addEventListener("click", () => {
+        hotelInput.value = `${button.dataset.hotel} — ${button.dataset.city}`;
+        formMessage.textContent = "";
+        modal.classList.add("show");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("modal-open");
+        document.getElementById("fullName").focus();
+      });
+    });
+
+    document.querySelectorAll("[data-close-modal]").forEach(el => el.addEventListener("click", closeModal));
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && modal.classList.contains("show")) closeModal();
+    });
+
+    bookingForm.addEventListener("submit", event => {
+      event.preventDefault();
+      const arrival = new Date(document.getElementById("arrival").value);
+      const departure = new Date(document.getElementById("departure").value);
+      if (departure <= arrival) {
+        formMessage.textContent = "Data e daljes duhet të jetë pas datës së hyrjes.";
+        formMessage.classList.add("error");
+        return;
+      }
+      formMessage.classList.remove("error");
+      formMessage.textContent = "Formulari u plotësua. Për dërgimin real të kërkesës duhet lidhur me email ose backend.";
+    });
+  </script>
+</body>
+</html>
